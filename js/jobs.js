@@ -404,7 +404,7 @@
     const top = urgent.find(x => x.s.code === 'OVERDUE') || urgent.find(x => x.s.code === 'TODAY');
     const reviews = st().time.filter(e => e.needsReview && !e.check);
     const saved = st().saved.slice(-3).reverse();
-    return header('Today', { sub: d, right }) + `
+    return header('Today', { sub: d, logo: true, right }) + `
       ${ext.todayTop ? ext.todayTop() : ''}
       ${r && r.check ? `<div class="card warn" role="status" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>Your timer on ${esc(jobName(r.jobId))} needs a choice.</b><div class="small" style="color:inherit">No time is counted until you choose.</div></div><button class="btn main" data-act="check-open">Choose</button></div>` : ''}
       ${top ? `<div class="banner ${top.s.code === 'OVERDUE' ? 'red' : 'amber'}" role="status">${bellSvg}<div><b>${esc(top.t.title)}</b> ${top.s.code === 'OVERDUE' ? 'is ' + esc(top.s.line) : 'is due today'}${top.t.jobId ? ' · ' + esc(jobName(top.t.jobId)) : ''}.</div></div>` : ''}

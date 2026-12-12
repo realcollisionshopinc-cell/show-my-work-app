@@ -76,7 +76,7 @@ Please do this. Safari may clear a website's saved data if you don't visit for
 
 ## Publishing an update
 
-1. Change `VERSION` in `sw.js` (for example `smw-stage6-v3`).
+1. Change `VERSION` in `sw.js` (for example `smw-stage6-v4`).
 2. Upload the changed files to the repository again.
 3. On the phone, open the app, close it, and open it again to get the new version.
 

@@ -384,7 +384,8 @@
     while (toc.length < tocPages) toc.push([]);
     const cover = [];
     let cy = 200;
-    cover.push({ t: 'rect', x: M, y: cy - 60, w: 60, h: 6, c: C.accent });
+    cover.push({ t: 'logo', x: M, y: cy - 100, s: 46 });
+    cover.push({ t: 'text', x: M + 58, y: cy - 71, s: 'Show My Work', f: font(14, 700), c: C.accent });
     wrap(title, font(30, 800), doc.cw).forEach(l => { cy += 38; cover.push({ t: 'text', x: M, y: cy, s: l, f: font(30, 800), c: C.text }); });
     cy += 30;
     [[j.name !== title ? 'Job' : '', j.name !== title ? j.name : ''], ['Client or location', j.client], ['Prepared by', by], ['Date', L.parseDate(date).toLocaleDateString(SMWLOC(), { month: 'long', day: 'numeric', year: 'numeric' })]]
@@ -396,6 +397,20 @@
     cover.push({ t: 'text', x: M, y: doc.H - M - 30, s: T(sections.length + ' section' + (sections.length === 1 ? '' : 's') + '. Every calculation shows the formula, the numbers entered, the steps and the answer.'), f: font(9.5, 400), c: C.muted, cw: doc.cw, clip: true });
     doc.pages.unshift(cover, ...toc);
     return { doc, title, by, sections };
+  }
+
+  // The app logo, drawn straight onto the page (same shapes as icons/icon.svg)
+  function drawLogo(ctx, x, y, size) {
+    const k = size / 120;
+    const rr = (rx, ry, w, h, r, c) => {
+      ctx.fillStyle = c; ctx.beginPath();
+      ctx.moveTo(rx + r, ry); ctx.arcTo(rx + w, ry, rx + w, ry + h, r); ctx.arcTo(rx + w, ry + h, rx, ry + h, r);
+      ctx.arcTo(rx, ry + h, rx, ry, r); ctx.arcTo(rx, ry, rx + w, ry, r); ctx.closePath(); ctx.fill();
+    };
+    rr(x, y, 120 * k, 120 * k, 27 * k, '#e3ebe6');
+    [[20, 20, '#4a6b62'], [63, 20, '#8fc4b2'], [20, 63, '#e0a845'], [63, 63, '#1b2423']].forEach(([tx, ty, c]) => rr(x + tx * k, y + ty * k, 37 * k, 37 * k, 11 * k, c));
+    ctx.strokeStyle = '#e3ebe6'; ctx.lineWidth = 6 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x + 71 * k, y + 82 * k); ctx.lineTo(x + 78 * k, y + 89 * k); ctx.lineTo(x + 92 * k, y + 72 * k); ctx.stroke();
   }
 
   function drawPage(doc, ops, index, total, title) {
@@ -417,6 +432,7 @@
         ctx.strokeStyle = o.c; ctx.lineWidth = o.w; ctx.setLineDash(o.dash ? [1.5, 2.5] : []);
         ctx.beginPath(); ctx.moveTo(o.x1, o.y1); ctx.lineTo(o.x2, o.y2); ctx.stroke(); ctx.setLineDash([]);
       } else if (o.t === 'rect') { ctx.fillStyle = o.c; ctx.fillRect(o.x, o.y, o.w, o.h); }
+      else if (o.t === 'logo') drawLogo(ctx, o.x, o.y, o.s);
       else if (o.t === 'img') { ctx.drawImage(o.src, o.x, o.y, o.w, o.h); ctx.strokeStyle = C.line; ctx.lineWidth = 0.6; ctx.strokeRect(o.x, o.y, o.w, o.h); }
     });
     if (index > 0) { // footer (not on the cover)

@@ -35,9 +35,16 @@
   };
   const icon = (name, size) => `<svg width="${size || 24}" height="${size || 24}" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[name]}</svg>`;
 
+  // The app's logo: four tiles (tools, jobs, calendar, reports), the last one checked off.
+  // Colors come from CSS (.smw-logo) so it switches with dark mode.
+  const LOGO_TILES = '<rect class="l1" x="20" y="20" width="37" height="37" rx="11"/><rect class="l2" x="63" y="20" width="37" height="37" rx="11"/>' +
+    '<rect class="l3" x="20" y="63" width="37" height="37" rx="11"/><rect class="l4" x="63" y="63" width="37" height="37" rx="11"/>' +
+    '<path class="lk" d="M71 82 L78 89 L92 72" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+  const logo = (size, bg) => `<svg class="smw-logo" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${bg === false ? '' : '<rect class="lb" width="120" height="120" rx="27"/>'}${LOGO_TILES}</svg>`;
+
   function header(title, opts) {
     opts = opts || {};
-    const left = opts.back ? `<button class="back" data-act="back" data-to="${esc(opts.back)}">&#8592; Back</button>` : '';
+    const left = opts.back ? `<button class="back" data-act="back" data-to="${esc(opts.back)}">&#8592; Back</button>` : (opts.logo ? logo(44) : '');
     const sub = opts.sub ? `<div class="date">${esc(opts.sub)}</div>` : '';
     return `<div class="top"><div class="top-left">${left}<div>${sub}<h1>${esc(title)}</h1></div></div><div class="top-right">${langSwitch()}${opts.right || ''}</div></div>`;
   }
@@ -244,7 +251,7 @@
   function screenToday() {
     const d = new Date().toLocaleDateString(SMWLOC(), { weekday: 'long', month: 'short', day: 'numeric' });
     const saved = st().saved.slice(-3).reverse();
-    return header('Today', { sub: d, right: `<a class="icon-btn" href="#/settings" aria-label="Settings">${icon('gear')}</a>` }) + `
+    return header('Today', { sub: d, logo: true, right: `<a class="icon-btn" href="#/settings" aria-label="Settings">${icon('gear')}</a>` }) + `
       <div class="card tint"><div class="label">STAGE 1 OF 6</div>
         <div style="font-size:16px;font-weight:700;margin-top:2px">Tools are ready: unit converter, formulas, spec tables and Make my own.</div>
         <div class="small" style="margin-top:4px">Jobs, the timer, calendar, daily update and reports come in the next stages.</div></div>
@@ -1189,7 +1196,7 @@
 
   /* ---------- Shared with the other screen files ---------- */
   window.SMWApp = {
-    S, D, M, U, C, st, $, esc, fmt, wu, sig, go, back, header, icon, I, toast, sheet, closeSheet, render, SAFETY,
+    S, D, M, U, C, st, $, esc, fmt, wu, sig, go, back, header, icon, logo, I, toast, sheet, closeSheet, render, SAFETY,
     actions, inputs, ext, ui, parseRoute, listWords, getFormula, eqPretty, notFound, itemMenu, sortKind, stepHtml, savedItem, applyTheme,
     start() {
       ui.navCount = 0;

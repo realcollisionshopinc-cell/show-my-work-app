@@ -330,3 +330,16 @@ body.has-timer .toast { bottom: calc(140px + env(safe-area-inset-bottom)); }
 .imp-list { margin: 6px 0 12px; padding-left: 22px; }
 .imp-list li { margin: 2px 0; }
 @media (max-width: 360px) { .lang-sw button { min-width: 32px; padding: 0 4px; } }
+
+/* ---------- Logo (four tiles, the last one checked) ---------- */
+.smw-logo { flex: none; display: block; }
+.smw-logo .lb { fill: #e3ebe6; }
+.smw-logo .l1 { fill: #4a6b62; }
+.smw-logo .l2 { fill: #8fc4b2; }
+.smw-logo .l3 { fill: #e0a845; }
+.smw-logo .l4 { fill: #1b2423; }
+.smw-logo .lk { stroke: #e3ebe6; }
+:root[data-theme="dark"] .smw-logo .lb { fill: #1f2f2c; }
+:root[data-theme="dark"] .smw-logo .l4 { fill: #e3ebe6; }
+:root[data-theme="dark"] .smw-logo .lk { stroke: #1b2423; }
+.sheet-logo { display: flex; justify-content: center; margin: 2px 0 12px; }

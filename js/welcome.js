@@ -29,7 +29,7 @@
 
   /* ---------- 1. Language ---------- */
   function askLanguage() {
-    sheet('English or Español?', `
+    sheet('English or Español?', `<div class="sheet-logo">${A.logo(72)}</div>
       <p class="small" translate="no">Pick a language. You can switch any time with EN | ES at the top.<br>Elige un idioma. Puedes cambiarlo cuando quieras con EN | ES arriba.</p>
       <div class="lang-pick" translate="no">
         <button class="btn main big-choice" data-act="lang-first" data-v="en" translate="no">English</button>
@@ -75,7 +75,7 @@
       return;
     }
     const pc = !isIOS && !isAndroid;
-    sheet('Put Show My Work on your phone or computer', `
+    sheet('Put Show My Work on your phone or computer', `<div class="sheet-logo">${A.logo(72)}</div>
       <div class="grid2 inst-tiles" role="group" aria-label="Phone or computer">
         <button class="tile inst-tile ${pc ? '' : 'on'}" data-act="inst-tab" data-v="phone" aria-pressed="${!pc}"><span class="inst-emoji" aria-hidden="true">📱</span><span class="t">Phone</span></button>
         <button class="tile inst-tile ${pc ? 'on' : ''}" data-act="inst-tab" data-v="pc" aria-pressed="${pc}"><span class="inst-emoji" aria-hidden="true">💻</span><span class="t">Computer</span></button>

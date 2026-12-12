@@ -1,13 +1,13 @@
 /* Show My Work - offline support.
    Keeps a copy of every app file on the phone so it works with no signal.
    When you publish a new version, change VERSION so phones pick it up. */
-const VERSION = 'smw-stage6-v2';
+const VERSION = 'smw-stage6-v3';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
   'js/data.js', 'js/mathparse.js', 'js/units.js', 'js/calc.js', 'js/store.js', 'js/i18n.js', 'js/es.js', 'js/logic.js', 'js/photos.js',
   'js/app.js', 'js/jobs.js', 'js/buy.js', 'js/cal.js', 'js/daily.js', 'js/pdf.js', 'js/report.js', 'js/backup.js', 'js/welcome.js', 'js/start.js',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 
 // Every file of one version is saved together, fresh from the site (not from the browser's
