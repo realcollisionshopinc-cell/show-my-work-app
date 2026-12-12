@@ -1,7 +1,7 @@
 /* Show My Work - offline support.
    Keeps a copy of every app file on the phone so it works with no signal.
    When you publish a new version, change VERSION so phones pick it up. */
-const VERSION = 'smw-stage6-v3';
+const VERSION = 'smw-stage6-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
@@ -35,8 +35,12 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.open(VERSION).then(cache =>
-      (req.mode === 'navigate' ? cache.match('index.html') : cache.match(req, { ignoreSearch: true }))
-        .then(hit => hit || fetch(req))
+      cache.match(req, { ignoreSearch: true })
+        .then(hit => hit || fetch(req).catch(err => {
+          // No signal and not saved: for a page, open the app itself
+          if (req.mode === 'navigate') return cache.match('index.html').then(page => page || Promise.reject(err));
+          throw err;
+        }))
     )
   );
 });
