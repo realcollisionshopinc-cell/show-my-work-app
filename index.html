@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Show My Work</title>
+  <meta name="description" content="Engineering toolkit: unit converter, formulas with steps, spec tables, jobs with a timer, tasks, photos and parts.">
+  <meta name="theme-color" content="#f3f5f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Show My Work">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Pick light or dark before anything shows, so there is no flash
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('showmywork.v1') || '{}');
+        var t = (s.settings && s.settings.theme) || 'auto';
+        var dark = t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) { /* use light */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" class="app"><main><p>Loading…</p></main></div>
+  <noscript><p style="padding:20px">Show My Work needs JavaScript turned on.</p></noscript>
+  <script src="js/data.js"></script>
+  <script src="js/mathparse.js"></script>
+  <script src="js/units.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/es.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jobs.js"></script>
+  <script src="js/buy.js"></script>
+  <script src="js/cal.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/welcome.js"></script>
+  <script src="js/start.js"></script>
+</body>
+</html>

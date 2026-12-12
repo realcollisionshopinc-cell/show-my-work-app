@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Show My Work - accuracy tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f3f5f2; color: #22302c; margin: 0; padding: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    h2 { font-size: 15px; margin: 20px 0 6px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid #d5ddd8; font-size: 14px; }
+    td { padding: 6px 8px; border-bottom: 1px solid #e4eae6; vertical-align: top; }
+    td:first-child { font-weight: 800; width: 48px; }
+    tr.ok td:first-child { color: #2f6b4f; }
+    tr.fail td { background: #f8ebe9; color: #9a2f2f; }
+    #summary { background: #e6f2ea; border: 1px solid #9fcfb1; border-radius: 12px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Show My Work: accuracy tests</h1>
+  <p>Every built-in formula and converter is checked against a known answer, plus the timer, task and photo-measuring rules. <a href="./">Back to the app</a></p>
+  <div id="summary">Running…</div>
+  <div id="out"></div>
+  <script>window.SMW_TEST_PAGE = true;</script>
+<script src="js/data.js"></script>
+  <script src="js/mathparse.js"></script>
+  <script src="js/units.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/es.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/tests.js"></script>
+</body>
+</html>
