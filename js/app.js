@@ -1201,6 +1201,17 @@
       // Offline support
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* offline support not available */ }));
+        // A new version was installed: reload so every file is from that version.
+        // Right away if the app just opened, otherwise the next time it goes to the background
+        // (everything is already saved, so nothing is lost).
+        const hadOld = !!navigator.serviceWorker.controller, opened = Date.now();
+        let reloading = false;
+        const reloadNow = () => { if (!reloading) { reloading = true; S.saveNow(); location.reload(); } };
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadOld) return; // first install: the files already match
+          if (Date.now() - opened < 8000 || document.hidden) reloadNow();
+          else document.addEventListener('visibilitychange', () => { if (document.hidden) reloadNow(); });
+        });
       }
     }
   };

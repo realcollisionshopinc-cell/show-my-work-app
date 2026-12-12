@@ -1,7 +1,7 @@
 /* Show My Work - offline support.
    Keeps a copy of every app file on the phone so it works with no signal.
    When you publish a new version, change VERSION so phones pick it up. */
-const VERSION = 'smw-stage6-v1';
+const VERSION = 'smw-stage6-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
@@ -10,8 +10,14 @@ const FILES = [
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
+// Every file of one version is saved together, fresh from the site (not from the browser's
+// short-term memory), so the app never mixes old and new files.
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(VERSION)
+      .then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', event => {
@@ -22,19 +28,15 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Use the saved copy first (fast and offline). Look for an update in the background.
+// Use this version's saved copy (fast and offline). The saved copy is never changed file by
+// file: an update arrives as a whole new version when VERSION changes, and the app then reloads.
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.open(VERSION).then(cache =>
-      cache.match(req, { ignoreSearch: true }).then(hit => {
-        const fresh = fetch(req).then(res => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        }).catch(() => hit);
-        return hit || fresh;
-      })
+      (req.mode === 'navigate' ? cache.match('index.html') : cache.match(req, { ignoreSearch: true }))
+        .then(hit => hit || fetch(req))
     )
   );
 });
